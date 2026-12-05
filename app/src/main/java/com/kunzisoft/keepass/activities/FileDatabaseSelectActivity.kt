@@ -116,6 +116,13 @@ class FileDatabaseSelectActivity : DatabaseModeActivity() {
 
     private val mSetMainCredentialViewModel: SetMainCredentialViewModel by viewModels()
 
+    private val koofr = com.kunzisoft.keepass.sync.KoofrBootstrap(this,
+        onOpen = { uri -> launchMainCredentialActivityWithPath(uri) },
+        onCreate = { uri ->
+            mDatabaseFileUri = uri
+            SetMainCredentialDialogFragment.getInstance(true).show(supportFragmentManager, "passwordDialog")
+        })
+
     override fun manageDatabaseInfo(): Boolean  = false
 
     override fun errorCoordinatorView(): View = coordinatorLayout
@@ -259,6 +266,7 @@ class FileDatabaseSelectActivity : DatabaseModeActivity() {
             // Launch activity
             when (actionTask) {
                 ACTION_DATABASE_CREATE_TASK -> {
+                    koofr.uploadPending()
                     GroupActivity.launch(
                         this@FileDatabaseSelectActivity,
                         database,
@@ -361,6 +369,7 @@ class FileDatabaseSelectActivity : DatabaseModeActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (mSpecialMode == SpecialMode.DEFAULT) koofr.check()
 
         // Define special title
         specialTitle?.isVisible = this.isContributingUser()
