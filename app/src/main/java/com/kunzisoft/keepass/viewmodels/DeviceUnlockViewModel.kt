@@ -260,6 +260,12 @@ class DeviceUnlockViewModel(application: Application): AndroidViewModel(applicat
         credential: ByteArray,
         cipher: Cipher?
     ) {
+        // Reinit credential storage request
+        _uiState.update { currentState ->
+            currentState.copy(
+                credentialRequiredCipher = null
+            )
+        }
         cancelAndLaunchCipherJob {
             deviceUnlockManager?.encryptData(
                 value = credential,
@@ -277,14 +283,7 @@ class DeviceUnlockViewModel(application: Application): AndroidViewModel(applicat
                     } ?: throw UnknownDatabaseLocationException()
                 }
             )
-        }
-        // Reinit credential storage request
-        _uiState.update { currentState ->
-            currentState.copy(
-                credentialRequiredCipher = null
-            )
-        }
-    }
+        }    }
 
     fun decryptCredential(cipher: Cipher?) {
         // retrieve the encrypted value from preferences
