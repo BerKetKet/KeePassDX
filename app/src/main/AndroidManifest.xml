@@ -321,5 +321,9 @@
         </receiver>
 
         <meta-data android:name="com.sec.android.support.multiwindow" android:value="true" />
+        <activity
+            android:name="com.kunzisoft.keepass.sync.KoofrLoginActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
     </application>
 </manifest> 

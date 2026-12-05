@@ -122,6 +122,7 @@ class FileDatabaseSelectActivity : DatabaseModeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.kunzisoft.keepass.sync.KoofrLoginActivity.maybeShow(this)
 
         // Enabling/disabling MagikeyboardService is normally done by DexModeReceiver, but this
         // additional check will allow the keyboard to be reenabled more easily if the app crashes
