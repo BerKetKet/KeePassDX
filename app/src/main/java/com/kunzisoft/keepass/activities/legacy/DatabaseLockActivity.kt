@@ -218,6 +218,19 @@ abstract class DatabaseLockActivity : DatabaseModeActivity() {
         mDatabaseViewModel.saveDatabase(save = true, saveToUri = uri)
     }
 
+    override fun onPostResume() {
+        super.onPostResume()
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            com.kunzisoft.keepass.sync.KoofrSync.attach(this)
+        }
+    }
+
+    fun koofrCanMerge(master: Uri): Boolean = mDatabaseViewModel.database?.fileUri == master
+
+    fun koofrMerge(from: Uri) {
+        mDatabaseViewModel.mergeDatabase(save = true, fromDatabaseUri = from, mainCredential = null)
+    }
+
     fun mergeDatabase() {
         mDatabaseViewModel.mergeDatabase(save = mAutoSaveEnable)
     }

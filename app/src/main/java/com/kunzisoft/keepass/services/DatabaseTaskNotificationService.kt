@@ -917,6 +917,9 @@ open class DatabaseTaskNotificationService : LockNotificationService(), Progress
         ).apply {
             afterSaveDatabase = { result ->
                 if (result.isSuccess) {
+                    if (saveDatabase && !database.isReadOnly) {
+                        com.kunzisoft.keepass.sync.KoofrSync.merged(applicationContext, databaseToMergeUri)
+                    }
                     PreferencesUtil.saveCurrentTime(applicationContext)
                 }
                 // No need to add each info to merge database
