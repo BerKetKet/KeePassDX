@@ -14,6 +14,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 
 class KoofrBootstrap(
@@ -36,8 +37,17 @@ class KoofrBootstrap(
         val provider = provider() ?: return
         done = true
         run {
+            KoofrSync.watch(activity)
             if (local.exists()) {
-                pushIfNeverUploaded(provider)
+                try {
+                    withTimeoutOrNull(8000) { KoofrSync.sync(activity, allowPull = true) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: SyncException.BadLogin) {
+                    throw e
+                } catch (e: Exception) {
+                    toast("Offline or sync failed. Opening local copy.")
+                }
                 onOpen(Uri.fromFile(local))
             } else {
                 val hash = provider.remoteVersion(DefaultDatabase.PATH)
@@ -52,23 +62,12 @@ class KoofrBootstrap(
     }
 
     fun uploadPending() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
-        val provider = provider() ?: return
-        run { pushIfNeverUploaded(provider) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) KoofrSync.requestSync(activity)
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
     private fun provider(): KoofrRestProvider? =
         KoofrCredentialStore(activity).load()?.let { KoofrRestProvider(it.email, it.appPassword, it.mountId) }
-
-    private suspend fun pushIfNeverUploaded(provider: KoofrRestProvider) {
-        if (!local.exists() || state.getString("hash", null) != null) return
-        val data = withContext(Dispatchers.IO) { local.readBytes() }
-        provider.create(DefaultDatabase.PATH, data)?.let {
-            remember(it)
-            toast("Uploaded to Koofr")
-        }
-    }
 
     private fun ask() {
         AlertDialog.Builder(activity)
