@@ -1,3 +1,6 @@
+> **SUPERSEDED (2026-12-06).** The project moved to `BerKetKet/ui.thing` (branch `de-google`), now called Digitalis. Read `docs/HANDOFF.md` there. This branch is kept as a record of the KeePassDX-graft approach and because `koofr-sync` here is the reference for the Koofr sync code.
+> Correction: in a local clone of this repo `origin` is upstream Kunzisoft and the fork remote is named `mine`, so fetch this branch with `git fetch mine handoff`.
+
 # Handoff: read this first
 
 Written 2026-12-06 (Africa/Addis_Ababa) so any session can continue where the last one stopped.

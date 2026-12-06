@@ -1,3 +1,5 @@
+> **Moved (2026-12-06):** active work continues in `BerKetKet/ui.thing` (Digitalis), which vendors this fork's engine modules and ports the Koofr sync from branch `koofr-sync`. See `docs/HANDOFF.md`.
+
 # KeePassDX fork: Koofr sync + a new vault UI + automation
 
 A personal, single-user fork of [KeePassDX](https://github.com/Kunzisoft/KeePassDX) (upstream README kept as `README.upstream.md`).
