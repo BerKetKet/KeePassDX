@@ -86,7 +86,7 @@ abstract class DatabaseActivity : StylishActivity(), DatabaseRetrieval {
     ) : ActivityResultLauncher<Intent>() {
 
         override fun launch(
-            input: Intent?,
+            input: Intent,
             options: ActivityOptionsCompat?
         ) {
             credentialResultLaunched = true
@@ -97,9 +97,8 @@ abstract class DatabaseActivity : StylishActivity(), DatabaseRetrieval {
             builder.unregister()
         }
 
-        override fun getContract(): ActivityResultContract<Intent?, *> {
-            return builder.getContract()
-        }
+        override val contract: ActivityResultContract<Intent, *>
+            get() = builder.contract
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

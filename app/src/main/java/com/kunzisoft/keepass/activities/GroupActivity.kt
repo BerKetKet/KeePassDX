@@ -919,7 +919,7 @@ class GroupActivity : DatabaseLockActivity() {
         }.commit()
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         Log.d(TAG, "setNewIntent: $intent")
         setIntent(intent)

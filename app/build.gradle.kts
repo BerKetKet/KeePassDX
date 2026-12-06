@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
 
@@ -17,7 +18,7 @@ android {
 
     defaultConfig {
         applicationId = "com.kunzisoft.keepass"
-        minSdk = 19
+        minSdk = 23
         targetSdk = 36
         versionCode = 45900
         versionName = "4.5.9"
@@ -41,6 +42,7 @@ android {
 
     buildFeatures {
         buildConfig = true
+        compose = true
     }
 
     dependenciesInfo {
@@ -173,4 +175,9 @@ dependencies {
 dependencies {
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.activity.compose)
 }
