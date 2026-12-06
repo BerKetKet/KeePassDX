@@ -93,3 +93,4 @@ releases/*
 
 # Local scripts
 scripts/*
+*.zip
